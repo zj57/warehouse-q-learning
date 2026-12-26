@@ -4,21 +4,22 @@
 
 <p align="center">摆放货架，标出拥堵区，训练搬运机器人从 S 走到 G。</p>
 <p align="center">
-  <strong><a href="https://zj57.github.io/warehouse-q-learning/">在线体验 · 规划路线 ↗</a></strong>
-  &nbsp; · &nbsp; <a href="src/model.js">路径算法源码</a>
-  &nbsp; · &nbsp; <a href="#本地运行">本地运行</a>
+  <strong><a href="https://zj57.github.io/warehouse-q-learning/">在线体验 ↗</a></strong>
+  &nbsp;·&nbsp; <a href="src/model.js">算法源码</a>
+  &nbsp;·&nbsp; <a href="#本地运行">本地运行</a>
 </p>
 
 [![平行货架上的训练结果。橙色实线与蓝色虚线重合，机器人成本与最低成本都是 18。](docs/overview.png)](https://zj57.github.io/warehouse-q-learning/)
 
-## 每次都能到达，还能走得更省吗？
+## 到达终点就算最优吗？
 
 把仓库切到「交错通道」，保持拥堵区每步成本为 5。先用默认的 22% 最低探索率训练 500 回合，然后点「重置策略」，将最低探索率调到 80%，再训练 500 回合。勾选「显示访问热度」就能看见两次探索的差别。
 
 | 最低探索率 22% | 最低探索率 80% |
 | :---: | :---: |
 | ![机器人在地图上方穿过斜纹拥堵区](docs/explore-22.png) | ![机器人沿右下侧通道绕开了上方拥堵区](docs/explore-80.png) |
-| 近期到达率 100% · 成本 **40** | 近期到达率 99% · 成本 **32** |
+| 路线成本 **40** | 路线成本 **32** |
+| 近期到达率 100% | 近期到达率 99% |
 
 橙色实线是机器人按当前策略走出的路线，蓝色虚线是 Dijkstra 独立算出的最低成本路线。左图中机器人抵达了终点，却多花了 8 点成本。右图找到了成本为 32 的路线。这组结果使用固定地图和随机种子，换一张地图，最合适的探索率也可能改变。
 
